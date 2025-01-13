@@ -102,9 +102,3 @@ Azure Data Studio provides a user-friendly interface for connecting to both self
 5. **Explore Your Database**:
    - Once connected, you can run queries, view tables, and manage your database through Azure Data Studio.
 
-
-Citations:
-[1] https://www.youtube.com/watch?v=Td_pYlRraQE
-[2] https://stackoverflow.com/questions/72988611/how-to-connect-mysql-local-database-to-azure-data-studio
-[3] https://learn.microsoft.com/en-us/shows/data-exposed/how-to-connect-to-azure-sql-database-from-azure-data-studio
-[4] https://www.youtube.com/watch?v=SJ8o7MEQ_Xk
