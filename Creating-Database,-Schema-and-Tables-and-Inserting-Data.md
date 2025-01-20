@@ -24,8 +24,8 @@
 ### String Data Types
 - `char(n)`: Fixed-length string (max 8,000 characters)
 - `varchar(n)`: Variable-length string (max 8,000 characters); Stores non-unicode or ASCII characters
-- `varchar(max)`: Variable-length string (max 2GB of data); Stores UTF-16 characters; Supports all languages
-- `nvarchar(n)`: Unicode variable-length string
+- `varchar(max)`: Variable-length string (max 2GB of data)
+- `nvarchar(n)`: Unicode variable-length string; Stores UTF-16 characters; Supports all languages
 - `text`: Variable-length string (max 2GB of data) - deprecated, use varchar(max) instead
 
 ### Date and Time Data Types
@@ -112,13 +112,7 @@ A schema is a logical container or namespace for database objects (tables, views
 
 ```sql
 -- Create a new schema
-CREATE SCHEMA HR
-    AUTHORIZATION dbo;
-GO
-
--- Create a new schema with specific permissions
-CREATE SCHEMA Finance
-    AUTHORIZATION YourUserName;
+CREATE SCHEMA HR;
 GO
 
 -- Creating objects within a schema
@@ -223,8 +217,9 @@ CREATE TABLE Courses (
 -- Create Enrollments table (relationship table)
 CREATE TABLE Enrollments (
     EnrollmentID int IDENTITY(1,1) PRIMARY KEY,
-    StudentID int FOREIGN KEY REFERENCES Students(StudentID),
-    CourseID int FOREIGN KEY REFERENCES Courses(CourseID),
+    StudentID int FOREIGN KEY REFERENCES Students(StudentID), -- one way to create an FK
+    CourseID int,
+    CONSTRAINT FK_Enrollements_Courses FOREIGN KEY (CourseID) REFERENCES Courses(CourseID), -- another way to create FK - a named FK
     EnrollmentDate datetime2 DEFAULT GETDATE(),
     Grade decimal(3,1)
 );
