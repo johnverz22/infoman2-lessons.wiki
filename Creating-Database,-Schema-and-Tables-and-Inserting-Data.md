@@ -197,7 +197,7 @@ DENY SELECT ON SCHEMA::Finance TO HRUser;
 
 ```sql
 -- Create Students table
-CREATE TABLE Students (
+CREATE TABLE Schema.Students (
     StudentID int IDENTITY(1,1) PRIMARY KEY,
     FirstName nvarchar(50) NOT NULL,
     LastName nvarchar(50) NOT NULL,
@@ -207,7 +207,7 @@ CREATE TABLE Students (
 );
 
 -- Create Courses table
-CREATE TABLE Courses (
+CREATE TABLE Schema.Courses (
     CourseID int IDENTITY(1,1) PRIMARY KEY,
     CourseName nvarchar(100) NOT NULL,
     Credits tinyint NOT NULL,
@@ -215,17 +215,33 @@ CREATE TABLE Courses (
 );
 
 -- Create Enrollments table (relationship table)
-CREATE TABLE Enrollments (
+CREATE TABLE Schema.Enrollments (
     EnrollmentID int IDENTITY(1,1) PRIMARY KEY,
-    StudentID int FOREIGN KEY REFERENCES Students(StudentID), -- one way to create an FK
+    StudentID int FOREIGN KEY REFERENCES Schema.Students(StudentID), -- one way to create an FK
     CourseID int,
-    CONSTRAINT FK_Enrollements_Courses FOREIGN KEY (CourseID) REFERENCES Courses(CourseID), -- another way to create FK - a named FK
+    CONSTRAINT FK_Enrollements_Courses FOREIGN KEY (CourseID) REFERENCES Schema.Courses(CourseID), -- another way to create FK - a named FK
     EnrollmentDate datetime2 DEFAULT GETDATE(),
     Grade decimal(3,1)
 );
 ```
 
-## 6. Inserting Data
+## 6. Editing Tables
+
+
+### Adding / Editing Columns
+
+```sql
+-- Adding column
+ALTER TABLE Schema.YourTableName
+ALTER COLUMN ExistingColumnName NVARCHAR(100); -- Change to a new size
+
+
+-- Create Enrollments table (relationship table)
+ALTER TABLE Schema.YourTableName
+ADD NewColumnName DATETIME DEFAULT GETDATE(); -- Adding a new column with a default value
+```
+
+## 7. Inserting Data
 
 ### Single Row Insert
 
@@ -257,7 +273,7 @@ VALUES
     ('Database Design', 3, 'Information Systems');
 ```
 
-## 7. Basic Queries
+## 8. Basic Queries
 
 ### Selecting Data
 
