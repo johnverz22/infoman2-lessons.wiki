@@ -62,3 +62,9 @@ db.students.insertMany([
 ```javascript
 db.students.find({});
 ```   
+
+---
+# **Allowing Access From Anywhere**
+If you are having problem connecting to the MongoDB server, your IP address might not be added in the IP Access List Entry.
+To allow connection from anywhere, click the **Network Access** from the sidebar then click **ALLOW ACCESS FROM ANYWHERE**.
+![image](https://github.com/user-attachments/assets/c4168dfd-5566-4892-9873-93d83b48cef1)
