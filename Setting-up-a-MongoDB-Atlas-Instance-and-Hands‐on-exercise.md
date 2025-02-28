@@ -24,7 +24,7 @@
 
 - Open the **MongoDB Explorer** in VS Code (MongoDB icon in the left panel).  
 - Click **"Add Connection"** > **Connect with connection string** > **Paste your connection string**.  
-- Press**"Enter"** to Confirm.  
+- Press **"Enter"** to Confirm.  
 
 ### **Step 4: Open a New Playground**  
 - In **VS Code**, open the **Command Palette** (`Ctrl + Shift + P`).  
