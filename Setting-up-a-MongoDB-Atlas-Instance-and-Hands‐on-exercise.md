@@ -32,15 +32,13 @@
 - Alternative: Click **Create New Playground** in the MongoDB Explorer. Then empty sample codes.
 > The scripting language is JavaScript.
 
-![image](https://github.com/user-attachments/assets/5e311926-7e0c-479d-8f3e-ff226ea366d9)
-
 ### **Step 5: Switch to or Create new Database**  
 ```javascript
 use("school");
 ```  
 
 ### **Step 6: Create a Collection**  
--- Collection groups document. It is the counterpart of table in RDBMS.
+A **collection** groups document. It is the counterpart of `table` in RDBMS.
 ```javascript
 db.createCollection("students");
 ```  
@@ -62,7 +60,7 @@ db.students.insertMany([
 ```javascript
 db.students.find({});
 ```   
-
+![image](https://github.com/user-attachments/assets/5e311926-7e0c-479d-8f3e-ff226ea366d9)
 ---
 # **Allowing Access From Anywhere**
 If you are having problem connecting to the MongoDB server, your IP address might not be added in the IP Access List Entry.
