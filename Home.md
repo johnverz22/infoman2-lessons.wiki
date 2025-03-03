@@ -6,7 +6,8 @@
 3. [[Transactions in MS SQL Server]]
 4. [[Indexing in MS SQL Server]]
 5. [[Query Optimization in MS SQL Server]]
----
+
+
 ## PRELIMS
 1. [[Introduction to Microsoft SQL Server]]
 2. [[Transitioning from MySQL to MS SQL Server]]
