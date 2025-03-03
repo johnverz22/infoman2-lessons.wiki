@@ -1,5 +1,3 @@
-# INFOMAN2: Information Management 2
-
 ## MIDTERM
 1. [[Functions in MS SQL Server and Their Differences from Stored Procedures]]
 2. [[SQL Control Structures in MS SQL Server]]
