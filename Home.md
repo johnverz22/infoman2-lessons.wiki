@@ -7,6 +7,7 @@
 4. [[Triggers in MS SQL Server]]
 5. [[Indexing in MS SQL Server]]
 6. [[Query Optimization in MS SQL Server]]
+7. [[Views in MS SQL Server]]
 
 
 ## PRELIMS
