@@ -6,7 +6,7 @@
 5. [[Indexing in MS SQL Server]]
 6. [[Query Optimization in MS SQL Server]]
 7. [[Views in MS SQL Server]]
-8. [[Full-Text Search in MS SQL Server]]
+8. [Full-text Search in MS SQL Server](https://github.com/johnverz22/infoman2-lessons/wiki/Full%E2%80%90Text-Search-in-MS-SQL-Server)
 
 ## PRELIMS
 1. [[Introduction to Microsoft SQL Server]]
