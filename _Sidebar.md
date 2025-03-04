@@ -2,8 +2,11 @@
 1. [[Functions in MS SQL Server and Their Differences from Stored Procedures]]
 2. [[SQL Control Structures in MS SQL Server]]
 3. [[Transactions in MS SQL Server]]
-4. [[Indexing in MS SQL Server]]
-5. [[Query Optimization in MS SQL Server]]
+4. [[Triggers in MS SQL Server]]
+5. [[Indexing in MS SQL Server]]
+6. [[Query Optimization in MS SQL Server]]
+7. [[Views in MS SQL Server]]
+8. [[Full-Text Search in MS SQL Server]]
 
 ## PRELIMS
 1. [[Introduction to Microsoft SQL Server]]
