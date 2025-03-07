@@ -10,6 +10,7 @@
 
 1. Download [MongoSH](https://www.mongodb.com/try/download/shell)
 2. Extract zipped file and open the folder. Open CMD at bin folder
+3. In the command prompt window, type `mongosh` then press [ENTER] to login to the MongoDB server. 
 
 ## 3. Creating a Database
 
