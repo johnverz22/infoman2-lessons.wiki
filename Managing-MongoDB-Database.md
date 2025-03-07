@@ -6,13 +6,10 @@
    - Windows: `mongod`
    - macOS/Linux: `sudo systemctl start mongod`
 
-## 2. Connecting to MongoDB
+## 2. Connecting to MongoDB via Mongosh
 
-1. Open a terminal and type:
-   ```bash
-   mongo
-   ```
-   This opens the MongoDB shell, allowing you to interact with the database.
+1. Download [MongoSH](https://www.mongodb.com/try/download/shell)
+2. Extract zipped file and open the folder. Open CMD at bin folder
 
 ## 3. Creating a Database
 
