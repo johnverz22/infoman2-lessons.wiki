@@ -2,9 +2,7 @@
 
 1. Download MongoDB from [MongoDB Official Site](https://www.mongodb.com/try/download/community).
 2. Install MongoDB by following the instructions for your OS.
-3. Start MongoDB service:
-   - Windows: `mongod`
-   - macOS/Linux: `sudo systemctl start mongod`
+
 
 ## 2. Connecting to MongoDB via Mongosh
 
@@ -16,7 +14,7 @@
 
 1. Use the `use` command to create a database:
    ```bash
-   use myDatabase
+   use lastname_myDatabase
    ```
    If the database does not exist, MongoDB creates it when you insert a document.
 
