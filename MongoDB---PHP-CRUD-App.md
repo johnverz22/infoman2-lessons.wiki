@@ -61,10 +61,6 @@ You should see the Composer version.
 ✅ **Verify MongoDB**:
 After install, check if running:
 ```bash
-mongo
-```
-or
-```bash
 mongosh
 ```
 (depends on your MongoDB version).
@@ -98,7 +94,7 @@ Example output:
 - Open `C:\php\php.ini`
 - Add the line:
   ```ini
-  extension=php_mongodb.dll
+  extension=mongodb
   ```
 
 ✅ **Verify MongoDB Extension**:
@@ -140,7 +136,16 @@ This installs the official MongoDB PHP library.
 
 ---
 
-<head></head><h1 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">🛠 PHP MongoDB CRUD - Code Files</h1><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">1.<span class="Apple-converted-space"> </span><code>config.php</code></h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><strong>MongoDB Connection Setup</strong></p><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><code class="language-php">&lt;?php
+# 🛠 PHP MongoDB CRUD - Code Files
+
+---
+
+## 1. `config.php`
+
+**MongoDB Connection Setup**
+
+```php
+<?php
 // config.php
 require 'vendor/autoload.php'; // Load Composer libraries
 
@@ -149,15 +154,25 @@ try {
     $client = new MongoDB\Client("mongodb://localhost:27017");
 
     // Select database and collection
-    $db = $client-&gt;selectDatabase('testdb');
-    $collection = $db-&gt;selectCollection('users');
+    $db = $client->selectDatabase('testdb');
+    $collection = $db->selectCollection('users');
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['error' =&gt; 'Could not connect to MongoDB', 'details' =&gt; $e-&gt;getMessage()]);
+    echo json_encode(['error' => 'Could not connect to MongoDB', 'details' => $e->getMessage()]);
     exit;
 }
-?&gt;
-</code></pre><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">2.<span class="Apple-converted-space"> </span><code>create.php</code></h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><strong>Insert a New Document</strong></p><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><code class="language-php">&lt;?php
+?>
+````
+
+
+---
+
+## 2. `create.php`
+
+**Insert a New Document**
+
+```php
+<?php
 // create.php
 header('Content-Type: application/json');
 require 'config.php';
@@ -167,39 +182,48 @@ $data = json_decode(file_get_contents('php://input'), true);
 
 if (!$data || empty($data['name']) || empty($data['email'])) {
     http_response_code(400);
-    echo json_encode(['error' =&gt; 'Name and Email are required']);
+    echo json_encode(['error' => 'Name and Email are required']);
     exit;
 }
 
 try {
-    $insertResult = $collection-&gt;insertOne([
-        'name' =&gt; $data['name'],
-        'email' =&gt; $data['email'],
-        'created_at' =&gt; new MongoDB\BSON\UTCDateTime()
+    $insertResult = $collection->insertOne([
+        'name' => $data['name'],
+        'email' => $data['email'],
+        'created_at' => new MongoDB\BSON\UTCDateTime()
     ]);
 
     echo json_encode([
-        'message' =&gt; 'User created successfully',
-        'id' =&gt; (string) $insertResult-&gt;getInsertedId()
+        'message' => 'User created successfully',
+        'id' => (string) $insertResult->getInsertedId()
     ]);
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['error' =&gt; 'Failed to create user', 'details' =&gt; $e-&gt;getMessage()]);
+    echo json_encode(['error' => 'Failed to create user', 'details' => $e->getMessage()]);
 }
-?&gt;
-</code></pre><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">3.<span class="Apple-converted-space"> </span><code>read.php</code></h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><strong>Retrieve All Documents</strong></p><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><code class="language-php">&lt;?php
+?>
+```
+
+---
+
+## 3. `read.php`
+
+**Retrieve All Documents**
+
+```php
+<?php
 // read.php
 header('Content-Type: application/json');
 require 'config.php';
 
 try {
-    $users = $collection-&gt;find()-&gt;toArray();
+    $users = $collection->find()->toArray();
 
     // Convert MongoDB\BSON\ObjectId to string
     $response = array_map(function($user) {
         $user['_id'] = (string) $user['_id'];
         if (isset($user['created_at'])) {
-            $user['created_at'] = $user['created_at']-&gt;toDateTime()-&gt;format('Y-m-d H:i:s');
+            $user['created_at'] = $user['created_at']->toDateTime()->format('Y-m-d H:i:s');
         }
         return $user;
     }, $users);
@@ -207,85 +231,100 @@ try {
     echo json_encode($response);
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['error' =&gt; 'Failed to fetch users', 'details' =&gt; $e-&gt;getMessage()]);
+    echo json_encode(['error' => 'Failed to fetch users', 'details' => $e->getMessage()]);
 }
-?&gt;
-</code></pre><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">4.<span class="Apple-converted-space"> </span><code>update.php</code></h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><strong>Update a Document</strong></p><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><code class="language-php">&lt;?php
+?>
+```
+
+---
+
+
+## 4. `update.php`
+
+**Update an Existing Document**
+
+```php
+<?php
 // update.php
 header('Content-Type: application/json');
 require 'config.php';
 
+// Read PUTed data
 $data = json_decode(file_get_contents('php://input'), true);
 
-if (!$data || empty($data['id'])) {
+if (!$data || empty($data['id']) || empty($data['name']) || empty($data['email'])) {
     http_response_code(400);
-    echo json_encode(['error' =&gt; 'ID is required']);
+    echo json_encode(['error' => 'ID, Name, and Email are required']);
     exit;
 }
 
 try {
-    $updateFields = [];
-
-    if (!empty($data['name'])) {
-        $updateFields['name'] = $data['name'];
-    }
-    if (!empty($data['email'])) {
-        $updateFields['email'] = $data['email'];
-    }
-
-    if (empty($updateFields)) {
-        http_response_code(400);
-        echo json_encode(['error' =&gt; 'Nothing to update']);
-        exit;
-    }
-
-    $updateResult = $collection-&gt;updateOne(
-        ['_id' =&gt; new MongoDB\BSON\ObjectId($data['id'])],
-        ['$set' =&gt; $updateFields]
+    $updateResult = $collection->updateOne(
+        ['_id' => new MongoDB\BSON\ObjectId($data['id'])],
+        ['$set' => ['name' => $data['name'], 'email' => $data['email']]]
     );
 
-    echo json_encode([
-        'message' =&gt; 'User updated',
-        'modifiedCount' =&gt; $updateResult-&gt;getModifiedCount()
-    ]);
+    echo json_encode(['message' => 'User updated successfully']);
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['error' =&gt; 'Failed to update user', 'details' =&gt; $e-&gt;getMessage()]);
+    echo json_encode(['error' => 'Failed to update user', 'details' => $e->getMessage()]);
 }
-?&gt;
-</code></pre><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">5.<span class="Apple-converted-space"> </span><code>delete.php</code></h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><strong>Delete a Document</strong></p><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><code class="language-php">&lt;?php
+?>
+````
+
+---
+
+## 5. `delete.php`
+
+**Delete a Document**
+
+```php
+<?php
 // delete.php
 header('Content-Type: application/json');
 require 'config.php';
 
+// Read DELETE data
 $data = json_decode(file_get_contents('php://input'), true);
 
 if (!$data || empty($data['id'])) {
     http_response_code(400);
-    echo json_encode(['error' =&gt; 'ID is required']);
+    echo json_encode(['error' => 'ID is required']);
     exit;
 }
 
 try {
-    $deleteResult = $collection-&gt;deleteOne([
-        '_id' =&gt; new MongoDB\BSON\ObjectId($data['id'])
+    $deleteResult = $collection->deleteOne([
+        '_id' => new MongoDB\BSON\ObjectId($data['id'])
     ]);
 
-    echo json_encode([
-        'message' =&gt; 'User deleted',
-        'deletedCount' =&gt; $deleteResult-&gt;getDeletedCount()
-    ]);
+    echo json_encode(['message' => 'User deleted successfully']);
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['error' =&gt; 'Failed to delete user', 'details' =&gt; $e-&gt;getMessage()]);
+    echo json_encode(['error' => 'Failed to delete user', 'details' => $e->getMessage()]);
 }
-?&gt;
-</code></pre><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><h1 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">⚡ How to Use the API</h1><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">You can use<span class="Apple-converted-space"> </span><strong>Postman</strong>,<span class="Apple-converted-space"> </span><strong>cURL</strong>, or any API testing tool to interact:</p>
-Action | Endpoint | Method | Body (JSON) Example
--- | -- | -- | --
-Create User | create.php | POST | { "name": "John", "email": "john@example.com" }
-Read Users | read.php | GET | No body needed
-Update User | update.php | POST | { "id": "YOUR_OBJECT_ID", "name": "Johnny" }
-Delete User | delete.php | POST | { "id": "YOUR_OBJECT_ID" }
+?>
+```
 
-<hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><h1 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">📦 Summary of Requirements</h1><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;">Before running:</p><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><li><p>MongoDB Server must be running locally.</p></li><li><p>PHP extension for MongoDB must be enabled.</p></li><li><p>Composer dependencies must be installed (<code>composer install</code>).</p></li></ul>
+---
+
+## 6. Dependencies
+
+**Install via Composer**
+
+```bash
+composer require mongodb/mongodb
+```
+
+**Folder Structure**
+
+```
+.
+├── config.php
+├── create.php
+├── read.php
+├── update.php
+├── delete.php
+└── vendor/
+```
+
