@@ -305,26 +305,3 @@ try {
 }
 ?>
 ```
-
----
-
-## 6. Dependencies
-
-**Install via Composer**
-
-```bash
-composer require mongodb/mongodb
-```
-
-**Folder Structure**
-
-```
-.
-├── config.php
-├── create.php
-├── read.php
-├── update.php
-├── delete.php
-└── vendor/
-```
-
