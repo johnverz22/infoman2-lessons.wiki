@@ -305,3 +305,20 @@ try {
 }
 ?>
 ```
+
+---
+
+# Testing with Postman
+
+---
+## 1. Enable testing local API. If you see the following error, click `Download Desktop Agent` to download postman agent and install on Windows.
+![image](https://github.com/user-attachments/assets/668bc5b1-c4ea-4227-acb5-433adceab596)
+## 2. Click `New Request` to go directly to testing the API endpoints.
+## 3. Testing `create.php` endpoint.
+![image](https://github.com/user-attachments/assets/1d062c8b-0fa4-4afa-8a96-5dff78a8bd1e)
+## 4. Testing `read.php` endpoint.
+![image](https://github.com/user-attachments/assets/11ab4aef-35a7-4a38-b7a1-4e2c913f7568)
+## 5. Testing `update.php` endpoint. The `id` value is the previous document's id created after the `create.php`.
+![image](https://github.com/user-attachments/assets/86d4bd8d-59d0-48d6-a025-3bcfaaa79ed7)
+## 6. Testing `delete.php`. The `id` value is the previous document's id created after the `create.php`.
+![image](https://github.com/user-attachments/assets/c1dc8e75-7505-43df-b074-eed024b485c2)
